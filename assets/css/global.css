@@ -1,0 +1,31 @@
+:root { --cor: #ffc93c; --ouro: #ffc93c; --noite: #0b0e2b; --painel: #171c48; --linha: #343c7d; --texto: #f4f3ff; --suave: #b9bde6; }
+* { box-sizing: border-box; }
+html { color-scheme: dark; }
+body {
+  margin: 0; min-height: 100vh; color: var(--texto); background-color: var(--noite);
+  font: 17px/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background-image:
+    radial-gradient(1.5px 1.5px at 20px 30px, #fff, transparent), radial-gradient(1px 1px at 90px 120px, #cfd6ff, transparent),
+    radial-gradient(2px 2px at 160px 70px, #ffe9a8, transparent), radial-gradient(1px 1px at 210px 190px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 60px 220px, #a9c4ff, transparent),
+    radial-gradient(ellipse at 75% 0, #3c2a7a 0, transparent 55%), radial-gradient(ellipse at 10% 60%, #14356e 0, transparent 50%);
+  background-size: 240px 240px, 240px 240px, 240px 240px, 240px 240px, 240px 240px, 100% 100%, 100% 100%;
+  background-attachment: fixed;
+}
+main { max-width: 1200px; margin: 0 auto; padding: 16px; }
+h1, h2 { font-family: Cinzel, Georgia, serif; line-height: 1.15; text-wrap: balance; }
+h1 { font-size: clamp(1.8rem, 6vw, 3.2rem); margin: .4em 0 .2em; text-align: center; color: var(--ouro); text-shadow: 0 2px 18px #ffb30055; }
+.sub { text-align: center; color: var(--suave); margin: 0 auto 1.2em; max-width: 40em; }
+.topo { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; touch-action: manipulation; }
+.btn { display: inline-block; min-height: 48px; padding: 10px 22px; border-radius: 12px; border: 2px solid var(--linha); background: var(--painel); color: var(--texto); font-weight: 700; text-decoration: none; }
+.btn:hover { border-color: var(--ouro); }
+.btn:active { transform: translateY(2px); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-ouro { background: var(--ouro); border-color: var(--ouro); color: #2a1a00; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.rodape { max-width: 800px; margin: 40px auto 0; padding: 20px 16px 32px; text-align: center; font-size: .8rem; color: var(--suave); }
+.rodape a { color: var(--ouro); }
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

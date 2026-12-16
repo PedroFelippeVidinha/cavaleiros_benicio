@@ -1,0 +1,12 @@
+html, body { background: #0b0e2b; color: #f4f3ff; }
+body { margin-top: 56px !important; }
+h1.title, .game-explanation, .important, p { color: #f4f3ff; }
+h1.title { color: #ffc93c; }
+.game-container { background: #343c7d; }
+.grid-cell { background: #171c48; }
+.score-container, .best-container { background: #343c7d; }
+.restart-button, .retry-button, .keep-playing-button { background: #ffc93c !important; color: #2a1a00 !important; }
+.game-message p { color: #2a1a00; }
+.tile-2 .tile-inner, .tile-4 .tile-inner { color: #4a4038; }
+.score-container:after { content: "Pontos" !important; }
+.best-container:after { content: "Recorde" !important; }

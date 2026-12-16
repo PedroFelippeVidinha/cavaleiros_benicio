@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cavaleiros do Benicio</title>
+  <meta name="description" content="Os Cavaleiros do Zodíaco da saga clássica, com fichas e jogos.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/global.css">
+  <link rel="stylesheet" href="assets/css/saints.css">
+</head>
+<body>
+<main>
+  <nav class="topo"><span></span><a class="btn btn-ouro" href="index_games.html">🎮 Jogos</a></nav>
+  <h1>Cavaleiros do Benicio</h1>
+  <p class="sub">Toque em um cavaleiro para descobrir seus golpes!</p>
+  <section class="filtros" aria-label="Filtros">
+    <div class="chips" id="sagas"></div>
+    <input type="search" id="busca" placeholder="🔍 Nome, armadura ou golpe" aria-label="Buscar cavaleiro">
+    <div class="chips" id="grupos"></div>
+    <p id="total" aria-live="polite"></p>
+  </section>
+  <ol id="lista"></ol>
+</main>
+<dialog id="modal" aria-labelledby="fichaNome">
+  <div class="modal-topo">
+    <button class="btn" id="anterior" aria-label="Anterior">←</button>
+    <button class="btn" id="proximo" aria-label="Próximo">→</button>
+    <button class="btn" id="fechar" aria-label="Fechar">✕</button>
+  </div>
+  <div id="ficha"></div>
+</dialog>
+<script src="assets/js/data/saints.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/anilist-api.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/saint-detail.js"></script>
+</body>
+</html>
