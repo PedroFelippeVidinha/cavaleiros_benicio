@@ -22,7 +22,7 @@ function abrirCeu(arquivo) {
     <p class="frase">${c.texto}</p>
     <h3>Quem luta com esta constelação</h3>
     <div class="donos">${donos.map(s => `<button data-id="${s.id}">${AniListApi.img(s)}<span>${s.nome}</span></button>`).join('')}</div>
-    <p class="credito">Foto real do céu: E. Slawik/NOIRLab/NSF/AURA/M. Zamani (<a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" target="_blank" rel="noopener">CC BY 4.0</a>), reduzida.</p>`;
+    <p class="credito">Foto real do céu: E. Slawik/NOIRLab/NSF/AURA/M. Zamani (<a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" target="_blank" rel="noopener">CC BY 4.0</a>), reduzida e com destaque só nesta constelação.</p>`;
   $('#trocarCeu').onclick = () => {
     desenho = !desenho;
     $('#fotoCeu').src = fotoCeu(c, desenho ? '-ann' : '');

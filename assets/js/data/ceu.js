@@ -1,5 +1,5 @@
 // Constelações de verdade: [arquivo da foto, nome, curiosidade]
-// Fotos: E. Slawik/NOIRLab/NSF/AURA/M. Zamani (CC BY 4.0), reduzidas para o site.
+// Fotos: E. Slawik/NOIRLab/NSF/AURA/M. Zamani (CC BY 4.0), reduzidas e adaptadas: o desenho destaca só a constelação escolhida.
 const CEU = [
   ['pegasus', 'Pégaso', 'Quatro estrelas formam um quadradão no céu, o corpo do cavalo alado.'],
   ['draco', 'Dragão', 'Um dragão comprido que dá voltas perto do polo norte do céu.'],

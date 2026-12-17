@@ -18,7 +18,7 @@ Depois abra http://localhost:8000
 
 - `assets/js/data/saints.js`: fichas em português. Para incluir alguém, copie uma linha e troque o `id` pelo número do personagem na AniList.
 - `assets/js/data/armaduras.js`: endereços das imagens das armaduras montadas, na [Saint Seiya Wiki](https://saintseiya.fandom.com).
-- `assets/js/data/ceu.js`: constelações. Fotos do [NOIRLab](https://noirlab.edu/public/education/constellations/) em `assets/img/constelacoes` (CC BY 4.0).
+- `assets/js/data/ceu.js`: constelações. Fotos do [NOIRLab](https://noirlab.edu/public/education/constellations/) em `assets/img/constelacoes` (CC BY 4.0), reduzidas e com destaque só na constelação escolhida.
 - `assets/js/anilist-api.js`: busca as fotos na [API da AniList](https://docs.anilist.co) e guarda os endereços por 7 dias. Sem internet ou API, aparece um emblema.
 
 ## Direitos
