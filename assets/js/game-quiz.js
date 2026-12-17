@@ -2,24 +2,24 @@ const jogo = $('#jogo');
 const TOTAL = 10;
 let perguntas, n, acertos;
 
-const nomesSem = (s, conflito) => embaralhar(SAINTS.filter(x => x !== s && !conflito(x))).slice(0, 3).map(x => x.nome);
+const nomesSem = (s, conflito) => embaralhar(CLASSICOS.filter(x => x !== s && !conflito(x))).slice(0, 3).map(x => x.nome);
 const MODELOS = [
   () => {
-    const s = sortear(SAINTS.filter(x => x.armadura && x.grupo !== 'aliado' && x.grupo !== 'deus'));
+    const s = sortear(CLASSICOS.filter(x => x.armadura && x.grupo !== 'aliado' && x.grupo !== 'deus'));
     return { s, texto: `Quem usa a armadura de ${s.armadura}?`, certa: s.nome, erradas: nomesSem(s, x => x.armadura === s.armadura) };
   },
   () => {
-    const s = sortear(SAINTS.filter(x => x.golpes.length && ['bronze', 'prata', 'ouro'].includes(x.grupo)));
+    const s = sortear(CLASSICOS.filter(x => x.golpes.length && ['bronze', 'prata', 'ouro'].includes(x.grupo)));
     const g = sortear(s.golpes);
     return { s, texto: `De quem é o golpe "${g}"?`, certa: s.nome, erradas: nomesSem(s, x => x.golpes.includes(g)) };
   },
   () => {
-    const s = sortear(SAINTS.filter(x => x.constelacao && ['bronze', 'prata', 'ouro'].includes(x.grupo)));
-    const outras = [...new Set(SAINTS.filter(x => ['bronze', 'prata', 'ouro'].includes(x.grupo) && x.constelacao).map(x => x.constelacao))];
+    const s = sortear(CLASSICOS.filter(x => x.constelacao && ['bronze', 'prata', 'ouro'].includes(x.grupo)));
+    const outras = [...new Set(CLASSICOS.filter(x => ['bronze', 'prata', 'ouro'].includes(x.grupo) && x.constelacao).map(x => x.constelacao))];
     return { s, foto: true, texto: `Qual é a constelação de ${s.nome}?`, certa: s.constelacao, erradas: embaralhar(outras.filter(c => c !== s.constelacao)).slice(0, 3) };
   },
   () => {
-    const s = sortear(SAINTS.filter(x => x.grupo !== 'aliado'));
+    const s = sortear(CLASSICOS.filter(x => x.grupo !== 'aliado'));
     const outros = Object.keys(GRUPOS).filter(g => g !== s.grupo && g !== 'aliado').map(g => GRUPOS[g].nome);
     return { s, foto: true, texto: `De qual grupo é ${s.nome}?`, certa: GRUPOS[s.grupo].nome, erradas: embaralhar(outros).slice(0, 3) };
   }

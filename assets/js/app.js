@@ -37,6 +37,6 @@ document.addEventListener('DOMContentLoaded', () => {
   rodape.className = 'rodape';
   rodape.innerHTML = `Site de fã, feito com carinho para o Benicio. Sem fins lucrativos e sem ligação com os donos da marca.<br>
     Saint Seiya / Os Cavaleiros do Zodíaco é obra de Masami Kurumada e pertence aos seus detentores.
-    Fotos via <a href="https://anilist.co" target="_blank" rel="noopener">AniList</a>.`;
+    Retratos: <a href="https://anilist.co" target="_blank" rel="noopener">AniList</a>. Armaduras: <a href="https://saintseiya.fandom.com" target="_blank" rel="noopener">Saint Seiya Wiki</a>. Os créditos completos ficam na página de jogos.`;
   document.body.append(rodape);
 });

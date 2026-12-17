@@ -10,8 +10,8 @@ function pista(s) {
 async function iniciar() {
   await AniListApi.pronto;
   // Sem foto, o jogo continua só com personagens que têm armadura como pista.
-  const comFoto = SAINTS.filter(AniListApi.temFoto);
-  ordem = embaralhar(comFoto.length >= RODADAS ? comFoto : SAINTS.filter(s => s.armadura && s.golpes.length)).slice(0, RODADAS);
+  const comFoto = CLASSICOS.filter(AniListApi.temFoto);
+  ordem = embaralhar(comFoto.length >= RODADAS ? comFoto : CLASSICOS.filter(s => s.armadura && s.golpes.length)).slice(0, RODADAS);
   rodada = pontos = 0;
   proxima();
 }
@@ -22,7 +22,7 @@ function proxima() {
   }
   const s = ordem[rodada], foto = AniListApi.temFoto(s);
   let passo = 0, acabou = false;
-  const outros = embaralhar(SAINTS.filter(x => x !== s && pista(x) !== pista(s)));
+  const outros = embaralhar(CLASSICOS.filter(x => x !== s && pista(x) !== pista(s)));
   const opcoes = embaralhar([s, ...outros.slice(0, 3)]);
   jogo.innerHTML = `<div class="placar"><span>${rodada + 1} de ${RODADAS}</span><span>⭐ ${pontos * 10}</span></div>
     ${foto ? `<div class="misterio">${AniListApi.img(s).replace(/alt="[^"]*"/, 'alt="Foto embaçada"')}</div>` : ''}

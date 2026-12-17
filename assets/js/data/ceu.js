@@ -1,0 +1,62 @@
+// Constelações de verdade: [arquivo da foto, nome, curiosidade]
+// Fotos: E. Slawik/NOIRLab/NSF/AURA/M. Zamani (CC BY 4.0), reduzidas para o site.
+const CEU = [
+  ['pegasus', 'Pégaso', 'Quatro estrelas formam um quadradão no céu, o corpo do cavalo alado.'],
+  ['draco', 'Dragão', 'Um dragão comprido que dá voltas perto do polo norte do céu.'],
+  ['cygnus', 'Cisne', 'Parece um cisne voando sobre a Via Láctea.'],
+  ['andromeda', 'Andrômeda', 'Perto dela fica a galáxia de Andrômeda, vizinha da nossa.'],
+  ['phoenix', 'Fênix', 'O pássaro de fogo do céu do sul. Dá para ver do Brasil!'],
+  ['monoceros', 'Unicórnio', 'Tem estrelas fraquinhas e fica ao lado de Órion.'],
+  ['ursamajor', 'Ursa Maior', 'Sete estrelas dela formam uma panela: são as estrelas de Asgard!'],
+  ['lupus', 'Lobo', 'Fica no céu do sul, perto do Escorpião.'],
+  ['hydra', 'Hidra', 'É a maior constelação de todas!'],
+  ['leominor', 'Leão Menor', 'Um leãozinho entre o Leão e a Ursa Maior.'],
+  ['chamaeleon', 'Camaleão', 'Pequena, pertinho do polo sul do céu.'],
+  ['aquila', 'Águia', 'Sua estrela mais brilhante se chama Altair.'],
+  ['ophiuchus', 'Ofiúco', 'Um homem segurando uma serpente.'],
+  ['lacerta', 'Lagarto', 'Pequena, faz um zigue-zague no céu.'],
+  ['perseus', 'Perseu', 'A estrela Algol pisca: ela representa a Medusa!'],
+  ['corvus', 'Corvo', 'Quatro estrelas formam o corpo do corvo.'],
+  ['lyra', 'Lira', 'Tem Vega, uma das estrelas mais brilhantes do céu.'],
+  ['sagitta', 'Flecha', 'Bem pequena, e parece mesmo uma flecha.'],
+  ['cepheus', 'Cefeu', 'Parece uma casinha com telhado.'],
+  ['pavo', 'Pavão', 'Um pavão que mora no céu do sul.'],
+  ['aries', 'Áries', 'O carneiro de lã dourada.'],
+  ['taurus', 'Touro', 'O olho do touro é a estrela Aldebaran!'],
+  ['gemini', 'Gêmeos', 'As cabeças dos gêmeos são Castor e Pólux.'],
+  ['cancer', 'Câncer', 'Um caranguejo com um enxame de estrelas no meio.'],
+  ['leo', 'Leão', 'A estrela Regulus fica no peito do leão.'],
+  ['virgo', 'Virgem', 'Sua estrela mais brilhante é Spica.'],
+  ['libra', 'Libra', 'A balança, entre a Virgem e o Escorpião.'],
+  ['scorpius', 'Escorpião', 'Antares, uma estrela vermelha, é o coração dele.'],
+  ['sagittarius', 'Sagitário', 'O centro da nossa galáxia fica nessa direção.'],
+  ['capricornus', 'Capricórnio', 'Uma cabra com rabo de peixe.'],
+  ['aquarius', 'Aquário', 'Uma pessoa derramando água de um jarro.'],
+  ['pisces', 'Peixes', 'Dois peixes presos por um cordão de estrelas.'],
+  ['orion', 'Órion', 'As Três Marias são o cinto dele!'],
+  ['crux', 'Cruzeiro do Sul', 'A menor constelação de todas, e está na bandeira do Brasil!'],
+  ['canismajor', 'Cão Maior', 'Tem Sirius, a estrela mais brilhante da noite.'],
+  ['equuleus', 'Cavalo Menor', 'A segunda menor constelação, ao lado de Pégaso.'],
+  ['delphinus', 'Golfinho', 'Pequenina, parece um golfinho pulando.'],
+  ['cassiopeia', 'Cassiopeia', 'A rainha. Suas estrelas formam a letra W.'],
+  ['coronaborealis', 'Coroa Boreal', 'Um arco de estrelas em forma de coroa.'],
+  ['ursaminor', 'Ursa Menor', 'Na ponta do rabo fica Polaris, a estrela do norte.'],
+  ['hercules', 'Hércules', 'O herói mais forte das lendas gregas.'],
+  ['scutum', 'Escudo', 'Um escudo pequeno sobre a Via Láctea.'],
+  ['carina', 'Carina', 'O casco de um navio. Tem a brilhante Canopus.'],
+  ['crater', 'Taça', 'Uma taça nas costas da Hidra.'],
+  ['comaberenices', 'Cabeleira de Berenice', 'Os cabelos de uma rainha do Egito.'],
+  ['lynx', 'Lince', 'Tão fraquinha que é preciso ter olhos de lince.'],
+  ['grus', 'Grou', 'Uma ave de pescoço comprido do céu do sul.'],
+  ['ara', 'Altar', 'Fica logo abaixo do rabo do Escorpião.'],
+  ['caelum', 'Buril', 'A ferramenta de um escultor.'],
+  ['musca', 'Mosca', 'Uma mosquinha ao lado do Cruzeiro do Sul.'],
+  ['volans', 'Peixe Voador', 'Um peixe que pula no céu do sul.'],
+  ['circinus', 'Compasso', 'Pequena, ao lado da estrela Alfa Centauro.']
+].map(([arquivo, nome, texto]) => ({ arquivo, nome, texto }));
+
+// Os Guerreiros Deuses de Asgard são as estrelas da Ursa Maior; Hilda é Polaris, da Ursa Menor.
+function ceuDe(s) {
+  const nome = s.constelacao === 'Polaris' ? 'Ursa Menor' : s.grupo === 'asgard' && s.saga === 'asgard' ? 'Ursa Maior' : s.constelacao;
+  return CEU.find(c => c.nome === nome);
+}

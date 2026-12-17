@@ -1,9 +1,10 @@
 // Busca as fotos na AniList (https://anilist.co). Só guardamos o endereço da foto, nunca a foto.
 const AniListApi = (() => {
   const URL_API = 'https://graphql.anilist.co';
-  const CHAVE = 'cdz_fotos_v1';
+  const CHAVE = 'cdz_fotos_v2';
   const VALIDADE = 7 * 24 * 60 * 60 * 1000;
   const QUERY = 'query($ids:[Int],$p:Int){Page(page:$p,perPage:50){characters(id_in:$ids){id image{large}}}}';
+  const SEM_FOTO = [67815]; // Mei: a "foto" na AniList é só um aviso "NO IMAGE"
   let fotos = {};
 
   function lerCache() {
@@ -28,7 +29,7 @@ const AniListApi = (() => {
   async function carregar() {
     const cache = lerCache();
     if (cache) fotos = cache.fotos || {};
-    const completo = SAINTS.every(s => fotos[s.id]);
+    const completo = SAINTS.every(s => s.id in fotos);
     if (cache && completo && Date.now() - cache.quando < VALIDADE) return fotos;
 
     const ids = SAINTS.map(s => s.id), lotes = [];
@@ -37,7 +38,8 @@ const AniListApi = (() => {
     let ok = true;
     resultados.forEach(r => {
       if (r.status === 'rejected') { ok = false; console.warn('Fotos indisponíveis:', r.reason); return; }
-      r.value.forEach(c => { if (c.image && c.image.large) fotos[c.id] = c.image.large; });
+      // Sem foto de verdade: guardamos vazio e mostramos o emblema.
+      r.value.forEach(c => { const u = c.image && c.image.large; fotos[c.id] = u && !SEM_FOTO.includes(c.id) && !u.includes('default.') ? u : ''; });
     });
     if (ok) try { localStorage.setItem(CHAVE, JSON.stringify({ quando: Date.now(), fotos })); } catch { /* sem espaço */ }
     return fotos;
